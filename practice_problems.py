@@ -13,9 +13,18 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
-
+    def has_duplicates(product_ids):
+    seen = set()
+    for pid in product_ids:
+        if pid in seen:
+            return True
+        seen.add(pid)
+    return False
+# Justification:
+# A set is the most appropriate data structure because it stores unique elements
+# and provides O(1) average-time complexity for membership checks and insertions.
+# The algorithm iterates through the list once (O(n)), checking whether each ID
+# has already been seen.
 
 """
 Problem 2: Order Manager
@@ -30,17 +39,24 @@ task_queue.add_task("Code review")
 task_queue.remove_oldest_task() → "Email follow-up"
 """
 
+from collections import deque
+
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.queue = deque()
 
     def add_task(self, task):
-        pass
+        self.queue.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if not self.queue:
+            return None
+        return self.queue.popleft()
 
+# Justification:
+# A queue is the ideal data structure because tasks must be processed in FIFO order
+# Using a deque allows O(1) time complexity for both
+# adding to the end and removing from the front.
 
 """
 Problem 3: Unique Value Counter
@@ -57,10 +73,14 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.unique_values = set()
 
     def add(self, value):
-        pass
+        self.unique_values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.unique_values)
+# Justification:
+# I used set because it automatically enforces uniqueness and supports fast
+# insertions. Adding a value runs in O(1) average time, and retrieving the count
+# is also O(1), making this efficient for a streaming data scenario.
